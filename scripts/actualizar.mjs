@@ -74,6 +74,25 @@ if (solo.includes("bcra")) {
   } catch (e) { errores.push("BCRA: " + e.message); }
 }
 
+// ---------- Planilla diaria del BCRA (tasa pasiva Ley 27.802) ----------
+if (solo.includes("bcra")) {
+  try {
+    const { execFile } = await import("node:child_process");
+    const { promisify } = await import("node:util");
+    const { writeFile: wf, mkdtemp } = await import("node:fs/promises");
+    const { tmpdir } = await import("node:os");
+    const { get } = await import("./util.mjs");
+    const dir = await mkdtemp(tmpdir() + "/bcraxls-");
+    await wf(dir + "/diar_ind.xls", await get("https://www.bcra.gob.ar/archivos/PDFs/PublicacionesEstadisticas/diar_ind.xls", { tipo: "buffer" }));
+    const { stdout } = await promisify(execFile)("python3", ["-I", "scripts/bcra_xls.py", dir + "/diar_ind.xls"], { maxBuffer: 100 * 1024 * 1024 });
+    const { series } = JSON.parse(stdout);
+    const l = series.pasiva_l27802 || [];
+    if (l.length < 1000) throw new Error(`la planilla trajo ${l.length} valores de la tasa Ley 27.802`);
+    await guardar("pasiva_l27802", l);
+    console.log(`BCRA planilla: pasiva_l27802 ${l.length} valores (último ${JSON.stringify(l.at(-1))})`);
+  } catch (e) { errores.push("BCRA planilla: " + e.message); }
+}
+
 // ---------- índice ----------
 const indice = { version: 1, actualizado: ahora, series: {} };
 for (const id of Object.keys(META)) {

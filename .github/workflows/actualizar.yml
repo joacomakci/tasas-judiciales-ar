@@ -30,6 +30,7 @@ jobs:
         with:
           node-version: 22
       - run: for i in 1 2 3; do sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils && break; sleep 20; done; command -v pdftotext
+      - run: pip install -q xlrd
       - run: npm test
       - name: Descargar tasas
         id: run

@@ -18,6 +18,8 @@ export const CATALOGO = {
   bapro_pf_tradicional: { nombre: "Banco Provincia, plazo fijo tradicional 30 días (TNAV)", banco: "Banco de la Provincia de Buenos Aires", jurisdiccion: "Buenos Aires", tipo: "tna",
     fuente: "Banco Provincia, PDF tasas de uso judicial, B - Cuadro I" },
   pasiva_bcra: { nombre: "Tasa pasiva BCRA uso de la justicia (Com. P 14290)", banco: "BCRA", jurisdiccion: "Nacional", tipo: "acum100", fuente: "API BCRA" },
+  pasiva_l27802: { nombre: "Tasa pasiva Ley 27.802, art. 55 (a) (juicios laborales)", banco: "BCRA", jurisdiccion: "Laboral (Ley 27.802)", tipo: "acum100",
+    fuente: "BCRA, planilla diar_ind.xls" },
   tim: { nombre: "TIM BCRA (Res. 1/2026)", banco: "BCRA", jurisdiccion: "Nacional", tipo: "acum100", fuente: "API BCRA" },
   plazo_fijo_bcra: { nombre: "Plazo fijo 30 días, promedio del sistema", banco: "BCRA", jurisdiccion: "Nacional", tipo: "tna", fuente: "API BCRA" },
   badlar: { nombre: "BADLAR bancos privados", banco: "BCRA", jurisdiccion: "Nacional", tipo: "tna", fuente: "API BCRA" },
