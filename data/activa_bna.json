@@ -1,0 +1,8 @@
+{
+ "id": "activa_bna",
+ "nombre": "Tasa activa BNA cartera general, TNA vencida 30 días",
+ "tipo": "tna",
+ "fuente": "Boletín Oficial, avisos del Banco de la Nación Argentina",
+ "actualizado": "2026-12-09T21:27:28.935Z",
+ "filas": []
+}

@@ -1,1 +1,41 @@
-{"actualizado":null,"series":{}}
+{
+ "actualizado": "2026-12-09T21:27:28.935Z",
+ "series": {
+  "pasiva_bcra": {
+   "nombre": "Tasa pasiva BCRA uso de la justicia (Com. P 14290)",
+   "tipo": "pctsum",
+   "fuente": "API BCRA",
+   "n": 13038,
+   "desde": "1991-04-01",
+   "hasta": "2026-12-10",
+   "actualizado": "2026-12-09T21:27:28.935Z"
+  },
+  "plazo_fijo_bcra": {
+   "nombre": "Plazo fijo 30 días, promedio sistema",
+   "tipo": "tna",
+   "fuente": "API BCRA",
+   "n": 8513,
+   "desde": "1991-01-02",
+   "hasta": "2026-12-04",
+   "actualizado": "2026-12-09T21:27:28.935Z"
+  },
+  "badlar": {
+   "nombre": "BADLAR bancos privados",
+   "tipo": "tna",
+   "fuente": "API BCRA",
+   "n": 6814,
+   "desde": "1999-01-04",
+   "hasta": "2026-12-04",
+   "actualizado": "2026-12-09T21:27:28.935Z"
+  },
+  "cer": {
+   "nombre": "CER",
+   "tipo": "ratio",
+   "fuente": "API BCRA",
+   "n": 9083,
+   "desde": "2002-02-02",
+   "hasta": "2026-12-15",
+   "actualizado": "2026-12-09T21:27:28.935Z"
+  }
+ }
+}
