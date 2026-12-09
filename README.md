@@ -24,3 +24,10 @@ npm test
 node scripts/actualizar.mjs --solo bna --bna-desde 2026-12-01
 ```
 Requiere Node 20+ y `pdftotext` (poppler-utils).
+
+## Sumar un banco o una provincia
+1. Escribir un lector en `scripts/` que devuelva `[{ fecha: "aaaa-mm-dd", valor }]` (ver `bna.mjs` y `bapro.mjs`), con un test que use un extracto real en `test/fixtures/`.
+2. Agregar la serie en `scripts/catalogo.mjs` (id, nombre, banco, jurisdicción, tipo).
+3. Llamar al lector desde `scripts/actualizar.mjs`.
+
+La extensión toma el catálogo de `data/index.json`: las tasas nuevas aparecen solas, agrupadas por jurisdicción.

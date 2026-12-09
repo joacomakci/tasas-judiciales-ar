@@ -8,6 +8,7 @@ import { mkdir } from "node:fs/promises";
 import { bnaDelDia } from "./bna.mjs";
 import { baproTodo } from "./bapro.mjs";
 import { bcraTodo } from "./bcra.mjs";
+import { CATALOGO } from "./catalogo.mjs";
 import { fusionar, validar, leerJSON, escribirJSON } from "./util.mjs";
 
 const args = process.argv.slice(2);
@@ -16,17 +17,7 @@ const solo = (arg("--solo") || "bna,bapro,bcra").split(",");
 const DIR = "data";
 await mkdir(DIR, { recursive: true });
 
-const META = {
-  activa_bna: { nombre: "Tasa activa BNA cartera general, TNA vencida 30 días", tipo: "tna", fuente: "Boletín Oficial, avisos del Banco de la Nación Argentina" },
-  bapro_activa: { nombre: "Banco Provincia, tasa de descuento 30 días (TNAV)", tipo: "tna", fuente: "Banco Provincia, PDF tasas de uso judicial" },
-  bapro_pasiva: { nombre: "Banco Provincia, tasa pasiva más alta plazo fijo digital (BIP) 30 días (TNAV)", tipo: "tna", fuente: "Banco Provincia, PDF tasas de uso judicial, B - Cuadro V" },
-  bapro_pf_tradicional: { nombre: "Banco Provincia, plazo fijo tradicional 30 días, personas humanas (TNAV)", tipo: "tna", fuente: "Banco Provincia, PDF tasas de uso judicial, B - Cuadro I" },
-  pasiva_bcra: { nombre: "Tasa pasiva BCRA uso de la justicia (Com. P 14290)", tipo: "pctsum", fuente: "API BCRA" },
-  tim: { nombre: "TIM BCRA (Res. 1/2026)", tipo: "acum100", fuente: "API BCRA" },
-  plazo_fijo_bcra: { nombre: "Plazo fijo 30 días, promedio sistema", tipo: "tna", fuente: "API BCRA" },
-  badlar: { nombre: "BADLAR bancos privados", tipo: "tna", fuente: "API BCRA" },
-  cer: { nombre: "CER", tipo: "ratio", fuente: "API BCRA" },
-};
+const META = CATALOGO;
 
 const errores = [];
 const ahora = new Date().toISOString();
@@ -79,10 +70,10 @@ if (solo.includes("bcra")) {
 }
 
 // ---------- índice ----------
-const indice = { actualizado: ahora, series: {} };
+const indice = { version: 1, actualizado: ahora, series: {} };
 for (const id of Object.keys(META)) {
   const s = await leerJSON(`${DIR}/${id}.json`, null);
-  if (s && s.filas.length) indice.series[id] = { nombre: s.nombre, tipo: s.tipo, fuente: s.fuente, n: s.filas.length,
+  if (s && s.filas.length) indice.series[id] = { ...META[id], n: s.filas.length,
     desde: s.filas[0].fecha, hasta: s.filas.at(-1).fecha, actualizado: s.actualizado };
 }
 await escribirJSON(`${DIR}/index.json`, indice);
