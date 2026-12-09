@@ -19,7 +19,8 @@ await mkdir(DIR, { recursive: true });
 const META = {
   activa_bna: { nombre: "Tasa activa BNA cartera general, TNA vencida 30 días", tipo: "tna", fuente: "Boletín Oficial, avisos del Banco de la Nación Argentina" },
   bapro_activa: { nombre: "Banco Provincia, tasa de descuento 30 días (TNAV)", tipo: "tna", fuente: "Banco Provincia, PDF tasas de uso judicial" },
-  bapro_pasiva: { nombre: "Banco Provincia, plazo fijo 30 días en pesos (TNAV)", tipo: "tna", fuente: "Banco Provincia, PDF tasas de uso judicial" },
+  bapro_pasiva: { nombre: "Banco Provincia, tasa pasiva más alta plazo fijo digital (BIP) 30 días (TNAV)", tipo: "tna", fuente: "Banco Provincia, PDF tasas de uso judicial, B - Cuadro V" },
+  bapro_pf_tradicional: { nombre: "Banco Provincia, plazo fijo tradicional 30 días, personas humanas (TNAV)", tipo: "tna", fuente: "Banco Provincia, PDF tasas de uso judicial, B - Cuadro I" },
   pasiva_bcra: { nombre: "Tasa pasiva BCRA uso de la justicia (Com. P 14290)", tipo: "pctsum", fuente: "API BCRA" },
   tim: { nombre: "TIM BCRA (Res. 1/2026)", tipo: "acum100", fuente: "API BCRA" },
   plazo_fijo_bcra: { nombre: "Plazo fijo 30 días, promedio sistema", tipo: "tna", fuente: "API BCRA" },
@@ -60,11 +61,8 @@ if (solo.includes("bapro")) {
     const { filas } = await baproTodo();
     for (const id of Object.keys(filas)) {
       const previo = await leerJSON(`${DIR}/${id}.json`, { filas: [] });
-      const nuevas = validar(fusionar([], filas[id]), { min: 0.01, max: 300 });
-      if (!nuevas.length || nuevas.length < previo.filas.length * 0.8) {
-        errores.push(`${id}: el PDF dio ${nuevas.length} filas (antes ${previo.filas.length}); no se publicó. Revisar formato.`);
-        continue;
-      }
+      if (!filas[id].length) { errores.push(`${id}: el PDF no trajo filas; no se publicó. Revisar formato.`); continue; }
+      const nuevas = validar(fusionar(previo.filas, filas[id]), { min: 0.01, max: 300 });
       await guardar(id, nuevas);
     }
   } catch (e) { errores.push("Banco Provincia: " + e.message); }

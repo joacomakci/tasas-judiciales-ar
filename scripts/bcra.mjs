@@ -4,7 +4,7 @@ import { get } from "./util.mjs";
 const BASES = ["https://api.bcra.gob.ar/estadisticas/v4.0/monetarias", "https://api.bcra.gob.ar/estadisticas/v3.0/monetarias"];
 
 export const SERIES = {
-  pasiva_bcra: { buscar: [/justicia/i, /14290/], idRespaldo: 43 },
+  pasiva_bcra: { buscar: [/justicia/i, /14\.?290/], idRespaldo: 43 },
   tim: { buscar: [/moratori/i] },
   plazo_fijo_bcra: { buscar: [/dep[oó]sitos? a 30 d[ií]as|plazo fijo/i], evitar: [/badlar|tm20|mayorista/i], idRespaldo: 12 },
   badlar: { buscar: [/badlar/i, /privad/i], idRespaldo: 7 },

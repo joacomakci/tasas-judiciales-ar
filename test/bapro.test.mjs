@@ -1,24 +1,25 @@
 import test from "node:test";
 import assert from "node:assert";
+import { readFileSync } from "node:fs";
 import { extraerCuadro, CUADROS } from "../scripts/bapro.mjs";
 
-const TXT = `TASAS DE USO JUDICIAL E HISTÓRICAS DE CONSULTA FRECUENTE
-A - Cuadro I  Tasa de descuento a 30 días en pesos (TNAV)
-   Vigencia desde        Tasa
-   26/8/2026             35,00%
-   24/11/2026            39,00%
-A - Cuadro II Descubierto en cuenta corriente
-   1/12/2026             57,00%
-B - Cuadro I  Plazo fijo a 30 días en pesos (TNAV)
-   30/4/2026             18,50%
-   4/9/2026              21,00%
-B - Cuadro II Plazo fijo en dólares
-   4/9/2026               1,25%
-Actualizado al 4/12/2026 1 de 17`;
+// Extracto real de `pdftotext -layout` del PDF del Banco Provincia actualizado al 4/12/2026.
+const TXT = readFileSync(new URL("./fixtures/bapro_2026-12-04.txt", import.meta.url), "utf8");
 
-test("lee el cuadro de descuento 30 días", () => {
-  assert.deepStrictEqual(extraerCuadro(TXT, CUADROS.bapro_activa), [{ fecha: "2026-08-26", valor: 35 }, { fecha: "2026-11-24", valor: 39 }]);
+test("descuento 30 días (A - Cuadro II)", () => {
+  const f = extraerCuadro(TXT, CUADROS.bapro_activa);
+  assert.equal(f.length, 7);
+  assert.deepStrictEqual(f[0], { fecha: "2026-01-01", valor: 42 });
+  assert.deepStrictEqual(f.at(-1), { fecha: "2026-11-24", valor: 39 });
 });
-test("lee el cuadro de plazo fijo 30 días en pesos", () => {
-  assert.deepStrictEqual(extraerCuadro(TXT, CUADROS.bapro_pasiva), [{ fecha: "2026-04-30", valor: 18.5 }, { fecha: "2026-09-04", valor: 21 }]);
+test("pasiva más alta plazo fijo digital (B - Cuadro V)", () => {
+  const f = extraerCuadro(TXT, CUADROS.bapro_pasiva);
+  assert.deepStrictEqual(f[0], { fecha: "2026-01-09", valor: 25.5 });
+  assert.deepStrictEqual(f.at(-1), { fecha: "2026-09-04", valor: 22 });
+  assert.equal(f.length, 8);
+});
+test("plazo fijo tradicional personas humanas (B - Cuadro I)", () => {
+  const f = extraerCuadro(TXT, CUADROS.bapro_pf_tradicional);
+  assert.equal(f.length, 10);
+  assert.deepStrictEqual(f.at(-1), { fecha: "2026-09-04", valor: 20 });
 });

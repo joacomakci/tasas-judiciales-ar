@@ -11,7 +11,7 @@ const BO = "https://www.boletinoficial.gob.ar";
 export function parsearAvisoBNA(texto) {
   if (!/cartera general/i.test(texto)) return [];
   // Tomamos desde el título de la tabla vencida hasta el próximo título conocido.
-  const i = texto.search(/tasa\s+vencida/i);
+  const i = texto.search(/tasa\s+(nominal\s+anual\s+)?vencida/i);
   if (i < 0) return [];
   let bloque = texto.slice(i);
   const fin = bloque.slice(12).search(/tasa\s+adelantada|descuento|caución|TEA\s+adelantada/i);
@@ -30,7 +30,7 @@ export function parsearAvisoBNA(texto) {
 export function linksBNA(htmlSeccion) {
   const out = new Set();
   // Buscamos cada link a un aviso y miramos el texto cercano para ver si es del Banco Nación.
-  const rx = /href="(\/detalleAviso\/primera\/\d+\/\d{8})[^"]*"([\s\S]{0,600}?)<\/a>/gi;
+  const rx = /href="(\/detalleAviso\/primera\/\d+\/\d{8})[^"]*"([\s\S]{0,4000}?)<\/a>/gi;
   let m;
   while ((m = rx.exec(htmlSeccion))) {
     if (/BANCO\s+DE\s+LA\s+NACI(Ó|O|&Oacute;)N\s+ARGENTINA/i.test(m[2])) out.add(m[1]);

@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert";
+import { readFileSync } from "node:fs";
 import { parsearAvisoBNA, linksBNA } from "../scripts/bna.mjs";
 
 // Texto tal como queda el aviso del 02/12/2026 (N° 90549/26) después de quitar el HTML.
@@ -27,5 +28,18 @@ test("ignora avisos del BNA que no son de tasas", () => {
 test("encuentra links del BNA en la sección", () => {
   const html = `<a href="/detalleAviso/primera/351253/20261202?x=1"><p>BANCO DE LA NACIÓN ARGENTINA</p></a>
                 <a href="/detalleAviso/primera/351254/20261202"><p>MINISTERIO DE ECONOMÍA</p></a>`;
+  assert.deepStrictEqual(linksBNA(html), ["/detalleAviso/primera/351253/20261202"]);
+});
+
+test("aviso real del 02/12/2026 (texto extraído del HTML del Boletín Oficial)", () => {
+  const t = readFileSync(new URL("./fixtures/bna_aviso_2026-12-02.txt", import.meta.url), "utf8");
+  assert.deepStrictEqual(parsearAvisoBNA(t), [
+    { fecha: "2026-11-26", valor: 26.55 }, { fecha: "2026-11-27", valor: 27.15 },
+    { fecha: "2026-11-30", valor: 27.0 }, { fecha: "2026-12-01", valor: 26.63 },
+  ]);
+});
+test("link real del BNA en la sección (con espacios y saltos dentro del <a>)", () => {
+  const html = `<a href="/detalleAviso/primera/351253/20261202" onclick="sendDetalleEvent('Visto', 'x');">` + " ".repeat(1500) +
+    `<div class="linea-aviso"><p class="item">BANCO DE LA NACIÓN ARGENTINA </p></div></a>`;
   assert.deepStrictEqual(linksBNA(html), ["/detalleAviso/primera/351253/20261202"]);
 });

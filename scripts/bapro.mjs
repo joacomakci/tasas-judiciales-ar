@@ -1,6 +1,6 @@
 /*
  * Banco de la Provincia de Buenos Aires: PDF "Tasas de uso judicial e históricas de consulta frecuente".
- * Trae el historial completo, así que cada corrida reemplaza la serie entera.
+ * Trae el historial del año en curso; cada corrida se fusiona con la serie ya publicada.
  * Se convierte con `pdftotext -layout` (poppler-utils) y se leen los cuadros por título.
  *
  * ATENCIÓN: el formato del PDF puede cambiar. Si un cuadro no se encuentra o da valores raros,
@@ -16,9 +16,13 @@ import { get, isoDeAR, numAR } from "./util.mjs";
 const URL_PDF = "https://www.bancoprovincia.com.ar/CDN/Get/tasas_frecuentes";
 
 export const CUADROS = {
-  // id de la tasa en la extensión → cómo reconocer el título del cuadro en el PDF
-  bapro_activa: /descuento.{0,40}30\s*d[ií]as/i,
-  bapro_pasiva: /plazo\s+fijo.{0,60}30\s*d[ií]as/i,
+  // id de la tasa en la extensión → título del cuadro en el PDF y qué columna tomar.
+  // Activa: "A - Cuadro II - Tasas activas de descuento a 30 días en pesos" (única columna).
+  bapro_activa: { titulo: /^\s*A\s*-\s*Cuadro\s+II\s*-.*descuento\s+a\s+30/i, modo: "primero" },
+  // Pasiva: "B - Cuadro V - Plazo Fijo Digital a 30 días" (BIP). Doctrina SCBA: la tasa pasiva MÁS ALTA → máximo de la fila.
+  bapro_pasiva: { titulo: /^\s*B\s*-\s*Cuadro\s+V\s*-\s*Plazo\s+Fijo\s+Digital\s+a\s+30/i, modo: "max" },
+  // Plazo fijo tradicional 30 días, personas humanas (primera columna).
+  bapro_pf_tradicional: { titulo: /^\s*B\s*-\s*Cuadro\s+I\s*-\s*Dep[oó]sitos\s+a\s+plazo\s+fijo\s+30/i, modo: "primero" },
 };
 
 /**
@@ -26,20 +30,24 @@ export const CUADROS = {
  * en cada línea, la primera fecha y el primer porcentaje (columna de pesos / tasa general).
  * Termina en el próximo título "Cuadro" o tras 400 líneas.
  */
-export function extraerCuadro(texto, rxTitulo) {
+export function extraerCuadro(texto, cuadro) {
+  const { titulo, modo = "primero" } = cuadro;
   const lineas = texto.split(/\r?\n/);
-  const ini = lineas.findIndex(l => rxTitulo.test(l));
-  if (ini < 0) return [];
   const filas = [];
-  for (let k = ini + 1; k < Math.min(lineas.length, ini + 400); k++) {
-    const l = lineas[k];
-    if (/^\s*[AB]\s*-\s*Cuadro/i.test(l) || (k > ini + 3 && /cuadro\s+[IVX]+/i.test(l))) break;
-    const f = /(\d{1,2}\/\d{1,2}\/\d{4})/.exec(l);
-    const v = /(\d{1,3},\d{1,4})\s*%/.exec(l);
-    if (!f || !v) continue;
-    const fecha = isoDeAR(f[1]), valor = numAR(v[1]);
-    if (fecha && valor != null) filas.push({ fecha, valor });
-  }
+  // El cuadro puede seguir en varias páginas: se leen todos los bloques con ese título.
+  lineas.forEach((l, ini) => {
+    if (!titulo.test(l)) return;
+    for (let k = ini + 1; k < Math.min(lineas.length, ini + 400); k++) {
+      const x = lineas[k];
+      if (/^\s*[AB]\s*-\s*Cuadro/i.test(x) || /Actualizado al/i.test(x)) break;
+      const f = /(\d{1,2}\/\d{1,2}\/\d{4})/.exec(x);
+      const vs = [...x.matchAll(/(\d{1,3},\d{1,4})\s*%/g)].map(m => numAR(m[1])).filter(v => v != null);
+      if (!f || !vs.length) continue;
+      const fecha = isoDeAR(f[1]);
+      const valor = modo === "max" ? Math.max(...vs) : vs[0];
+      if (fecha) filas.push({ fecha, valor });
+    }
+  });
   return filas.sort((a, b) => a.fecha < b.fecha ? -1 : 1);
 }
 

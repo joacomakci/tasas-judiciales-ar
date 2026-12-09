@@ -1,0 +1,106 @@
+
+                                                         Actualizado al 4/12/2026                                                    2 de 17
+A - Cuadro II - Tasas activas de descuento a 30 días en pesos. Evolución histórica
+X2A0T
+
+
+
+
+                       Fecha de inicio
+        Años                                  T.N.A.V.
+                          vigencia
+                          1/1/2026                        42,00%
+                          9/1/2026                        44,00%
+        2026              3/2/2026                        42,00%
+                          8/4/2026                        40,00%
+                         30/4/2026                        33,00%
+                         26/8/2026                        35,00%
+                         24/11/2026                       39,00%
+
+T.N.A.V.= Tasa Nominal Anual Vencida
+
+
+
+
+                                         Actualizado al 4/12/2026                    3 de 17
+                                                      TNAV_Cliente
+
+X3A0T
+
+
+
+
+A - Cuadro III - Restantes operaciones en pesos y dólares
+estadounidenses. (*)
+Evolución histórica
+             300 días      33,90%      47,00%       48,80%      48,80%   300 días      35,69%      50,50%       52,56%      52,56%   300 días      37,40%      54,00%       56,34%           56,34%    300 días      37,40%      54,00%       56,34%      56,34%   300 días      35,69%      50,50%       52,56%      52,56%   300 días      37,40%      54,00%       56,34%      56,34%
+             360 días      32,58%      48,00%       48,14%      48,14%   360 días      34,15%      51,50%       51,66%      51,66%   360 días      35,66%      55,00%       55,18%           55,18%    360 días      35,66%      55,00%       55,18%      55,18%   360 días      34,15%      51,50%       51,66%      51,66%   360 días      35,66%      55,00%       55,18%      55,18%
+B - Cuadro I - Depósitos a plazo fijo 30 días. Evolución histórica
+
+                                                    PESOS                                DÓLARES ESTAD.
+                 Fecha de
+                              T.N.A.V.          T.N.A.V.                T.N.A.V.             T.N.A.V.
+                 inicio de
+                 vigencia                                         Personas Jurídicas -
+           Año                 Personas Humanas                                           Liquidable US$
+                                                                    Sector Privado
+                 9/1/2026              22,00%                           22,00%                0,30%
+                 15/1/2026             24,00%                           24,00%                0,30%
+                 19/1/2026             24,00%                           24,00%                1,50%
+                 23/1/2026             26,00%                           26,00%                1,50%
+                 3/2/2026              24,00%                           24,00%                1,50%
+    2026
+                 27/2/2026             22,00%                           22,00%                1,50%
+                 13/4/2026             20,50%                           20,50%                1,50%
+                 22/4/2026             20,50%                           20,50%                1,25%
+                 30/4/2026             18,50%                           18,50%                1,25%
+                 4/9/2026              20,00%                           21,00%                1,25%
+
+T.N.A.V.= Tasa Nominal Anual Vencida
+
+
+
+
+                                       Actualizado al 4/12/2026                                            10 de 17
+B - Cuadro II - Cuentas de ahorro en pesos. Evolución histórica
+
+
+         B - Cuadro V- Plazo Fijo Digital a 30 días -Modalidad tradicional
+         Evolución histórica
+
+                                                   Personas Humanas                                 Personas Jurídicas                   Plazo Fijo WEB
+                         Fecha de
+                                                        T.N.A.V. (*)                                     T.N.A.V. (*)                      T.N.A.V. (*)
+           Años          inicio de
+                         vigencia                                De $20.000.000 y            Menos de             De $20.000.000 y
+                                      Menos de $20.000.000
+                                                                       más                  $20.000.000                 más
+
+                         9/1/2026             23,50%               25,50%              23,50%               25,50%
+                         15/1/2026            25,00%               27,00%              25,00%               27,00%
+                         23/1/2026            27,00%               29,00%              27,00%               29,00%
+                         3/2/2026             25,00%               27,00%              25,00%               27,00%
+                         27/3/2026            23,00%               25,00%              23,00%               25,00%
+            2026                                  Personas Humanas                         Personas Jurídicas
+                                                      T.N.A.V. (*)                             T.N.A.V. (*)
+                                                                      Todos los montos
+                13/4/2026                                                                         21,50%
+                30/4/2026                                                                         19,50%
+                4/9/2026                                                     21,00%                                                          22,00%
+T.N.A.V.= Tasa Nominal Anual Vencida
+
+
+
+
+         (*) Para la asignación de la tasa se considerará el total de la cartera de plazo fijo en pesos (no ajustable) vigente. Cuando
+         se trate de imposiciones constituidas a nombre de dos o más personas, el monto de los certificados se distribuirá
+         proporcionalmente entre sus titulares.
+
+
+
+
+                                                                                  Actualizado al 4/12/2026                                                14 de 17
+X13A0T
+
+
+
