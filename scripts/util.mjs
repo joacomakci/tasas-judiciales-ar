@@ -2,14 +2,28 @@ import { readFile, writeFile } from "node:fs/promises";
 
 export const UA = "tasas-judiciales-ar/0.1 (+https://github.com)";
 
-export async function get(url, { tipo = "text", intentos = 3 } = {}) {
+const dormir = ms => new Promise(s => setTimeout(s, ms));
+const ultimoPorHost = new Map();
+
+/** GET con pausa mínima por sitio (para no saturar al Boletín Oficial) y reintentos ante 429/5xx. */
+export async function get(url, { tipo = "text", intentos = 5, pausa = 1500 } = {}) {
+  const host = new URL(url).host;
   let err;
   for (let i = 0; i < intentos; i++) {
+    const espera = (ultimoPorHost.get(host) || 0) + pausa - Date.now();
+    if (espera > 0) await dormir(espera);
+    ultimoPorHost.set(host, Date.now());
     try {
       const r = await fetch(url, { headers: { "User-Agent": UA, Accept: "*/*" } });
+      if (r.status === 429 || r.status >= 500) {
+        const ra = Number(r.headers.get("retry-after"));
+        err = new Error(`HTTP ${r.status} en ${url}`);
+        await dormir((ra > 0 ? ra : 20 * (i + 1)) * 1000);
+        continue;
+      }
       if (!r.ok) throw new Error(`HTTP ${r.status} en ${url}`);
       return tipo === "buffer" ? Buffer.from(await r.arrayBuffer()) : tipo === "json" ? r.json() : r.text();
-    } catch (e) { err = e; await new Promise(s => setTimeout(s, 2000 * (i + 1))); }
+    } catch (e) { err = e; await dormir(3000 * (i + 1)); }
   }
   throw err;
 }

@@ -37,7 +37,12 @@ if (solo.includes("bna")) {
     for (; d <= hoy && dias < 800; d.setUTCDate(d.getUTCDate() + 1), dias++) {
       if ([0, 6].includes(d.getUTCDay())) continue;
       const f = d.toISOString().slice(0, 10).replace(/-/g, "");
-      try { nuevas.push(...await bnaDelDia(f)); } catch (e) { console.log(`BO ${f}: ${e.message}`); }
+      try { nuevas.push(...await bnaDelDia(f)); }
+      catch (e) {
+        // Se corta acá: la próxima corrida retoma desde el último dato y así no quedan huecos.
+        console.log(`BO ${f}: ${e.message}. Se retoma en la próxima corrida.`);
+        break;
+      }
     }
     const filas = validar(fusionar(previo.filas, nuevas), { min: 1, max: 300 });
     if (!nuevas.length && !arg("--bna-desde")) console.log("BNA: sin avisos nuevos (puede ser feriado o aún no publicado)");
