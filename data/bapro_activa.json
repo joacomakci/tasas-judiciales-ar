@@ -1,0 +1,37 @@
+{
+ "id": "bapro_activa",
+ "nombre": "Banco Provincia, tasa de descuento 30 días (TNAV)",
+ "tipo": "tna",
+ "fuente": "Banco Provincia, PDF tasas de uso judicial",
+ "actualizado": "2026-12-09T21:33:51.096Z",
+ "filas": [
+  {
+   "fecha": "2026-01-01",
+   "valor": 42
+  },
+  {
+   "fecha": "2026-01-09",
+   "valor": 44
+  },
+  {
+   "fecha": "2026-02-03",
+   "valor": 42
+  },
+  {
+   "fecha": "2026-04-08",
+   "valor": 40
+  },
+  {
+   "fecha": "2026-04-30",
+   "valor": 33
+  },
+  {
+   "fecha": "2026-08-26",
+   "valor": 35
+  },
+  {
+   "fecha": "2026-11-24",
+   "valor": 39
+  }
+ ]
+}

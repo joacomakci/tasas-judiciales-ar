@@ -1,0 +1,41 @@
+{
+ "id": "bapro_pf_tradicional",
+ "nombre": "Banco Provincia, plazo fijo tradicional 30 días, personas humanas (TNAV)",
+ "tipo": "tna",
+ "fuente": "Banco Provincia, PDF tasas de uso judicial, B - Cuadro I",
+ "actualizado": "2026-12-09T21:33:51.096Z",
+ "filas": [
+  {
+   "fecha": "2026-01-09",
+   "valor": 22
+  },
+  {
+   "fecha": "2026-01-15",
+   "valor": 24
+  },
+  {
+   "fecha": "2026-01-23",
+   "valor": 26
+  },
+  {
+   "fecha": "2026-02-03",
+   "valor": 24
+  },
+  {
+   "fecha": "2026-02-27",
+   "valor": 22
+  },
+  {
+   "fecha": "2026-04-13",
+   "valor": 20.5
+  },
+  {
+   "fecha": "2026-04-30",
+   "valor": 18.5
+  },
+  {
+   "fecha": "2026-09-04",
+   "valor": 20
+  }
+ ]
+}
