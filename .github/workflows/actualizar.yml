@@ -1,0 +1,49 @@
+name: Actualizar tasas
+
+on:
+  schedule:
+    # 10:30 y 19:30 hora de Buenos Aires (UTC-3), de lunes a viernes
+    - cron: "30 13 * * 1-5"
+    - cron: "30 22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      bna_desde:
+        description: "Carga histórica del BNA desde (aaaa-mm-dd). Vacío = desde el último dato."
+        required: false
+      solo:
+        description: "Fuentes a actualizar (bna,bapro,bcra)"
+        required: false
+        default: "bna,bapro,bcra"
+
+permissions:
+  contents: write
+
+concurrency: actualizar-tasas
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - run: npm test
+      - name: Descargar tasas
+        id: run
+        continue-on-error: true
+        run: |
+          ARGS="--solo ${{ github.event.inputs.solo || 'bna,bapro,bcra' }}"
+          if [ -n "${{ github.event.inputs.bna_desde }}" ]; then ARGS="$ARGS --bna-desde ${{ github.event.inputs.bna_desde }}"; fi
+          node scripts/actualizar.mjs $ARGS
+      - name: Publicar cambios
+        run: |
+          git config user.name "tasas-bot"
+          git config user.email "tasas-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Tasas al $(date -u +%F)" && git push
+      - name: Marcar error si alguna fuente falló
+        if: steps.run.outcome == 'failure'
+        run: exit 1

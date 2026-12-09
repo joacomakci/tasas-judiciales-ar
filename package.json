@@ -1,0 +1,12 @@
+{
+  "name": "tasas-judiciales-ar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Recolecta a diario tasas de interés de uso judicial (BNA, Banco Provincia, BCRA) y las publica como JSON.",
+  "scripts": {
+    "actualizar": "node scripts/actualizar.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
