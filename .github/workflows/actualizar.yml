@@ -2,7 +2,9 @@ name: Actualizar tasas
 
 on:
   schedule:
-    # 10:30 y 19:30 hora de Buenos Aires (UTC-3), de lunes a viernes
+    # 7:00, 10:30 y 19:30 hora de Buenos Aires (UTC-3), de lunes a viernes.
+    # 7:00: el Boletín Oficial ya salió con la tasa del BNA del día, antes de que empiece la jornada (7:30).
+    - cron: "0 10 * * 1-5"
     - cron: "30 13 * * 1-5"
     - cron: "30 22 * * 1-5"
   workflow_dispatch:

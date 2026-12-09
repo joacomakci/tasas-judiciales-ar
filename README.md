@@ -14,7 +14,7 @@ Formato de cada serie: `{ id, nombre, tipo, fuente, actualizado, filas: [{ fecha
 En las series `tna`, cada fila rige desde su fecha hasta la siguiente.
 
 ## Cómo corre
-- Automáticamente de lunes a viernes a las 10:30 y 19:30 (hora de Buenos Aires).
+- Automáticamente de lunes a viernes a las 7:00, 10:30 y 19:30 (hora de Buenos Aires).
 - A mano: pestaña **Actions → Actualizar tasas → Run workflow**. Con «bna_desde» se hace la carga histórica del BNA (hasta 800 días hábiles por corrida).
 - Si una fuente cambia de formato, esa serie no se pisa y la corrida queda en rojo (GitHub avisa por mail).
 
