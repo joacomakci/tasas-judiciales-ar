@@ -11,6 +11,7 @@ jobs:
         with: { node-version: 22 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - run: node scripts/depurar.mjs
+      - run: pip install -q xlrd && python3 scripts/xls_a_csv.py debug/diar_ind.xls
       - name: Subir a la rama depuracion
         run: |
           git config user.name tasas-bot && git config user.email tasas-bot@users.noreply.github.com
