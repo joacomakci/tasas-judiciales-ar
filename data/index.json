@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-10T00:28:36.687Z",
+ "actualizado": "2026-12-10T01:26:39.958Z",
  "series": {
   "activa_bna": {
    "nombre": "Tasa activa BNA cartera general (TNA vencida 30 días)",
@@ -55,7 +55,18 @@
    "n": 13038,
    "desde": "1991-04-01",
    "hasta": "2026-12-10",
-   "actualizado": "2026-12-10T00:28:36.687Z"
+   "actualizado": "2026-12-10T01:26:39.958Z"
+  },
+  "pasiva_l27802": {
+   "nombre": "Tasa pasiva Ley 27.802, art. 55 (a) (juicios laborales)",
+   "banco": "BCRA",
+   "jurisdiccion": "Laboral (Ley 27.802)",
+   "tipo": "acum100",
+   "fuente": "BCRA, planilla diar_ind.xls",
+   "n": 12244,
+   "desde": "1993-06-03",
+   "hasta": "2026-12-10",
+   "actualizado": "2026-12-10T01:26:39.958Z"
   },
   "plazo_fijo_bcra": {
    "nombre": "Plazo fijo 30 días, promedio del sistema",
@@ -66,7 +77,7 @@
    "n": 8513,
    "desde": "1991-01-02",
    "hasta": "2026-12-04",
-   "actualizado": "2026-12-10T00:28:36.687Z"
+   "actualizado": "2026-12-10T01:26:39.958Z"
   },
   "badlar": {
    "nombre": "BADLAR bancos privados",
@@ -77,7 +88,7 @@
    "n": 6814,
    "desde": "1999-01-04",
    "hasta": "2026-12-04",
-   "actualizado": "2026-12-10T00:28:36.687Z"
+   "actualizado": "2026-12-10T01:26:39.958Z"
   },
   "cer": {
    "nombre": "CER",
@@ -88,7 +99,7 @@
    "n": 9083,
    "desde": "2002-02-02",
    "hasta": "2026-12-15",
-   "actualizado": "2026-12-10T00:28:36.687Z"
+   "actualizado": "2026-12-10T01:26:39.958Z"
   }
  }
 }
