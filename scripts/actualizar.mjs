@@ -35,7 +35,7 @@ if (solo.includes("bna")) {
     const nuevas = [];
     let dias = 0, habiles = 0;
     const inicio = Date.now();
-    const LIMITE_MIN = Number(arg("--bna-minutos") || 35); // el Boletín Oficial limita pedidos: se avanza por tramos
+    const LIMITE_MIN = Number(arg("--bna-minutos") || 25); // el Boletín Oficial limita pedidos: se avanza por tramos
     for (; d <= hoy && dias < 800; d.setUTCDate(d.getUTCDate() + 1), dias++) {
       if (Date.now() - inicio > LIMITE_MIN * 60000) { console.log(`BNA: corte por tiempo en ${d.toISOString().slice(0, 10)}; sigue en la próxima corrida.`); break; }
       // Guardado parcial cada 20 días para no perder lo avanzado.
