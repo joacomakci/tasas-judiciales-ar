@@ -14,7 +14,7 @@ export async function get(url, { tipo = "text", intentos = 5, pausa = 1500 } = {
     if (espera > 0) await dormir(espera);
     ultimoPorHost.set(host, Date.now());
     try {
-      const r = await fetch(url, { headers: { "User-Agent": UA, Accept: "*/*" } });
+      const r = await fetch(url, { headers: { "User-Agent": UA, Accept: "*/*" }, signal: AbortSignal.timeout(60000) });
       if (r.status === 429 || r.status >= 500) {
         const ra = Number(r.headers.get("retry-after"));
         err = new Error(`HTTP ${r.status} en ${url}`);

@@ -37,6 +37,7 @@ jobs:
       - name: Descargar tasas
         id: run
         continue-on-error: true
+        timeout-minutes: 50
         run: |
           ARGS="--solo ${{ github.event.inputs.solo || 'bna,bapro,bcra' }}"
           if [ -n "${{ github.event.inputs.bna_desde }}" ]; then ARGS="$ARGS --bna-desde ${{ github.event.inputs.bna_desde }}"; fi
