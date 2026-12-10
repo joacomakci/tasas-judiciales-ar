@@ -34,7 +34,12 @@ if (solo.includes("bna")) {
     const d = new Date(desde + "T12:00:00Z"), hoy = new Date();
     const nuevas = [];
     let dias = 0;
+    const inicio = Date.now();
+    const LIMITE_MIN = Number(arg("--bna-minutos") || 35); // el Boletín Oficial limita pedidos: se avanza por tramos
     for (; d <= hoy && dias < 800; d.setUTCDate(d.getUTCDate() + 1), dias++) {
+      if (Date.now() - inicio > LIMITE_MIN * 60000) { console.log(`BNA: corte por tiempo en ${d.toISOString().slice(0, 10)}; sigue en la próxima corrida.`); break; }
+      // Guardado parcial cada 20 días para no perder lo avanzado.
+      if (dias && dias % 20 === 0 && nuevas.length) await guardar("activa_bna", validar(fusionar(previo.filas, nuevas), { min: 1, max: 300 }));
       if ([0, 6].includes(d.getUTCDay())) continue;
       const f = d.toISOString().slice(0, 10).replace(/-/g, "");
       try { nuevas.push(...await bnaDelDia(f)); }
@@ -84,7 +89,7 @@ if (solo.includes("bcra")) {
     const { get } = await import("./util.mjs");
     const dir = await mkdtemp(tmpdir() + "/bcraxls-");
     await wf(dir + "/diar_ind.xls", await get("https://www.bcra.gob.ar/archivos/PDFs/PublicacionesEstadisticas/diar_ind.xls", { tipo: "buffer" }));
-    const { stdout } = await promisify(execFile)("python3", ["-I", "scripts/bcra_xls.py", dir + "/diar_ind.xls"], { maxBuffer: 100 * 1024 * 1024 });
+    const { stdout } = await promisify(execFile)("python3", ["scripts/bcra_xls.py", dir + "/diar_ind.xls"], { maxBuffer: 100 * 1024 * 1024 });
     const { series } = JSON.parse(stdout);
     const l = series.pasiva_l27802 || [];
     if (l.length < 1000) throw new Error(`la planilla trajo ${l.length} valores de la tasa Ley 27.802`);
