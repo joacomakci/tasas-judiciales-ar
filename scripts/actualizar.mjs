@@ -33,7 +33,7 @@ if (solo.includes("bna")) {
     let desde = arg("--bna-desde") || (ultima ? ultima : new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10));
     const d = new Date(desde + "T12:00:00Z"), hoy = new Date();
     const nuevas = [];
-    let dias = 0;
+    let dias = 0, habiles = 0;
     const inicio = Date.now();
     const LIMITE_MIN = Number(arg("--bna-minutos") || 35); // el Boletín Oficial limita pedidos: se avanza por tramos
     for (; d <= hoy && dias < 800; d.setUTCDate(d.getUTCDate() + 1), dias++) {
@@ -41,6 +41,10 @@ if (solo.includes("bna")) {
       // Guardado parcial cada 20 días para no perder lo avanzado.
       if (dias && dias % 20 === 0 && nuevas.length) await guardar("activa_bna", validar(fusionar(previo.filas, nuevas), { min: 1, max: 300 }));
       if ([0, 6].includes(d.getUTCDay())) continue;
+      // Cada aviso del BNA trae las tasas de los ~4 días hábiles anteriores: para ponerse al día alcanza con leer
+      // uno de cada 3 días hábiles. Los últimos 5 días se leen todos.
+      habiles++;
+      if (hoy - d > 5 * 864e5 && habiles % 3 !== 1) continue;
       const f = d.toISOString().slice(0, 10).replace(/-/g, "");
       try { nuevas.push(...await bnaDelDia(f)); }
       catch (e) {
