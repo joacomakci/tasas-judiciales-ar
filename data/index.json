@@ -1,26 +1,33 @@
 {
- "actualizado": "2026-12-09T21:33:51.096Z",
+ "version": 1,
+ "actualizado": "2026-12-10T00:28:36.687Z",
  "series": {
   "activa_bna": {
-   "nombre": "Tasa activa BNA cartera general, TNA vencida 30 días",
+   "nombre": "Tasa activa BNA cartera general (TNA vencida 30 días)",
+   "banco": "Banco de la Nación Argentina",
+   "jurisdiccion": "Nacional",
    "tipo": "tna",
-   "fuente": "Boletín Oficial, avisos del Banco de la Nación Argentina",
+   "fuente": "Boletín Oficial, avisos diarios del BNA",
    "n": 30,
    "desde": "2025-12-22",
    "hasta": "2026-02-06",
    "actualizado": "2026-12-09T21:33:51.096Z"
   },
   "bapro_activa": {
-   "nombre": "Banco Provincia, tasa de descuento 30 días (TNAV)",
+   "nombre": "Banco Provincia, descuento 30 días (TNAV)",
+   "banco": "Banco de la Provincia de Buenos Aires",
+   "jurisdiccion": "Buenos Aires",
    "tipo": "tna",
-   "fuente": "Banco Provincia, PDF tasas de uso judicial",
+   "fuente": "Banco Provincia, PDF tasas de uso judicial, A - Cuadro II",
    "n": 7,
    "desde": "2026-01-01",
    "hasta": "2026-11-24",
    "actualizado": "2026-12-09T21:33:51.096Z"
   },
   "bapro_pasiva": {
-   "nombre": "Banco Provincia, tasa pasiva más alta plazo fijo digital (BIP) 30 días (TNAV)",
+   "nombre": "Banco Provincia, pasiva más alta plazo fijo digital BIP 30 días (TNAV)",
+   "banco": "Banco de la Provincia de Buenos Aires",
+   "jurisdiccion": "Buenos Aires",
    "tipo": "tna",
    "fuente": "Banco Provincia, PDF tasas de uso judicial, B - Cuadro V",
    "n": 8,
@@ -29,7 +36,9 @@
    "actualizado": "2026-12-09T21:33:51.096Z"
   },
   "bapro_pf_tradicional": {
-   "nombre": "Banco Provincia, plazo fijo tradicional 30 días, personas humanas (TNAV)",
+   "nombre": "Banco Provincia, plazo fijo tradicional 30 días (TNAV)",
+   "banco": "Banco de la Provincia de Buenos Aires",
+   "jurisdiccion": "Buenos Aires",
    "tipo": "tna",
    "fuente": "Banco Provincia, PDF tasas de uso judicial, B - Cuadro I",
    "n": 8,
@@ -39,39 +48,47 @@
   },
   "pasiva_bcra": {
    "nombre": "Tasa pasiva BCRA uso de la justicia (Com. P 14290)",
-   "tipo": "pctsum",
+   "banco": "BCRA",
+   "jurisdiccion": "Nacional",
+   "tipo": "acum100",
    "fuente": "API BCRA",
    "n": 13038,
    "desde": "1991-04-01",
    "hasta": "2026-12-10",
-   "actualizado": "2026-12-09T21:33:51.096Z"
+   "actualizado": "2026-12-10T00:28:36.687Z"
   },
   "plazo_fijo_bcra": {
-   "nombre": "Plazo fijo 30 días, promedio sistema",
+   "nombre": "Plazo fijo 30 días, promedio del sistema",
+   "banco": "BCRA",
+   "jurisdiccion": "Nacional",
    "tipo": "tna",
    "fuente": "API BCRA",
    "n": 8513,
    "desde": "1991-01-02",
    "hasta": "2026-12-04",
-   "actualizado": "2026-12-09T21:33:51.096Z"
+   "actualizado": "2026-12-10T00:28:36.687Z"
   },
   "badlar": {
    "nombre": "BADLAR bancos privados",
+   "banco": "BCRA",
+   "jurisdiccion": "Nacional",
    "tipo": "tna",
    "fuente": "API BCRA",
    "n": 6814,
    "desde": "1999-01-04",
    "hasta": "2026-12-04",
-   "actualizado": "2026-12-09T21:33:51.096Z"
+   "actualizado": "2026-12-10T00:28:36.687Z"
   },
   "cer": {
    "nombre": "CER",
+   "banco": "BCRA",
+   "jurisdiccion": "Nacional",
    "tipo": "ratio",
    "fuente": "API BCRA",
    "n": 9083,
    "desde": "2002-02-02",
    "hasta": "2026-12-15",
-   "actualizado": "2026-12-09T21:33:51.096Z"
+   "actualizado": "2026-12-10T00:28:36.687Z"
   }
  }
 }

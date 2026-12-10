@@ -1,11 +1,13 @@
 {
  "id": "pasiva_bcra",
  "nombre": "Tasa pasiva BCRA uso de la justicia (Com. P 14290)",
- "tipo": "pctsum",
+ "banco": "BCRA",
+ "jurisdiccion": "Nacional",
+ "tipo": "acum100",
  "fuente": "API BCRA",
  "idVariable": 43,
  "descripcion": "Tasa de interés Comunicado P 14.290 (Uso de justicia)",
- "actualizado": "2026-12-09T21:33:51.096Z",
+ "actualizado": "2026-12-10T00:28:36.687Z",
  "filas": [
   {
    "fecha": "1991-04-01",

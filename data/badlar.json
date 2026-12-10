@@ -1,11 +1,13 @@
 {
  "id": "badlar",
  "nombre": "BADLAR bancos privados",
+ "banco": "BCRA",
+ "jurisdiccion": "Nacional",
  "tipo": "tna",
  "fuente": "API BCRA",
  "idVariable": 7,
  "descripcion": "Tasa de interés BADLAR de bancos privados",
- "actualizado": "2026-12-09T21:33:51.096Z",
+ "actualizado": "2026-12-10T00:28:36.687Z",
  "filas": [
   {
    "fecha": "1999-01-04",

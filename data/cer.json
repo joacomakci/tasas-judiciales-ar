@@ -1,11 +1,13 @@
 {
  "id": "cer",
  "nombre": "CER",
+ "banco": "BCRA",
+ "jurisdiccion": "Nacional",
  "tipo": "ratio",
  "fuente": "API BCRA",
  "idVariable": 30,
  "descripcion": "Coeficiente de estabilización de referencia (base 2.2.02=1)",
- "actualizado": "2026-12-09T21:33:51.096Z",
+ "actualizado": "2026-12-10T00:28:36.687Z",
  "filas": [
   {
    "fecha": "2002-02-02",
