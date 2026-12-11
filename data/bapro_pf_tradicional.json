@@ -1,9 +1,11 @@
 {
  "id": "bapro_pf_tradicional",
- "nombre": "Banco Provincia, plazo fijo tradicional 30 días, personas humanas (TNAV)",
+ "nombre": "Banco Provincia, plazo fijo tradicional 30 días (TNAV)",
+ "banco": "Banco de la Provincia de Buenos Aires",
+ "jurisdiccion": "Buenos Aires",
  "tipo": "tna",
  "fuente": "Banco Provincia, PDF tasas de uso judicial, B - Cuadro I",
- "actualizado": "2026-12-09T21:33:51.096Z",
+ "actualizado": "2026-12-11T00:15:59.770Z",
  "filas": [
   {
    "fecha": "2026-01-09",

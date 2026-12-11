@@ -1,9 +1,11 @@
 {
  "id": "bapro_activa",
- "nombre": "Banco Provincia, tasa de descuento 30 días (TNAV)",
+ "nombre": "Banco Provincia, descuento 30 días (TNAV)",
+ "banco": "Banco de la Provincia de Buenos Aires",
+ "jurisdiccion": "Buenos Aires",
  "tipo": "tna",
- "fuente": "Banco Provincia, PDF tasas de uso judicial",
- "actualizado": "2026-12-09T21:33:51.096Z",
+ "fuente": "Banco Provincia, PDF tasas de uso judicial, A - Cuadro II",
+ "actualizado": "2026-12-11T00:15:59.770Z",
  "filas": [
   {
    "fecha": "2026-01-01",

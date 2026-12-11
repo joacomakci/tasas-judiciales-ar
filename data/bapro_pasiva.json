@@ -1,9 +1,11 @@
 {
  "id": "bapro_pasiva",
- "nombre": "Banco Provincia, tasa pasiva más alta plazo fijo digital (BIP) 30 días (TNAV)",
+ "nombre": "Banco Provincia, pasiva más alta plazo fijo digital BIP 30 días (TNAV)",
+ "banco": "Banco de la Provincia de Buenos Aires",
+ "jurisdiccion": "Buenos Aires",
  "tipo": "tna",
  "fuente": "Banco Provincia, PDF tasas de uso judicial, B - Cuadro V",
- "actualizado": "2026-12-09T21:33:51.096Z",
+ "actualizado": "2026-12-11T00:15:59.770Z",
  "filas": [
   {
    "fecha": "2026-01-09",
