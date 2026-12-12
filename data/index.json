@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-11T11:46:00.351Z",
+ "actualizado": "2026-12-12T02:57:09.143Z",
  "series": {
   "activa_bna": {
    "nombre": "Tasa activa BNA cartera general (TNA vencida 30 días)",
@@ -8,10 +8,10 @@
    "jurisdiccion": "Nacional",
    "tipo": "tna",
    "fuente": "Boletín Oficial, avisos diarios del BNA",
-   "n": 219,
+   "n": 221,
    "desde": "2025-12-22",
-   "hasta": "2026-12-04",
-   "actualizado": "2026-12-11T11:46:00.351Z"
+   "hasta": "2026-12-10",
+   "actualizado": "2026-12-12T02:57:09.143Z"
   },
   "bapro_activa": {
    "nombre": "Banco Provincia, descuento 30 días (TNAV)",
@@ -22,7 +22,7 @@
    "n": 7,
    "desde": "2026-01-01",
    "hasta": "2026-11-24",
-   "actualizado": "2026-12-11T11:46:00.351Z"
+   "actualizado": "2026-12-12T02:57:09.143Z"
   },
   "bapro_pasiva": {
    "nombre": "Banco Provincia, pasiva más alta plazo fijo digital BIP 30 días (TNAV)",
@@ -33,7 +33,7 @@
    "n": 8,
    "desde": "2026-01-09",
    "hasta": "2026-09-04",
-   "actualizado": "2026-12-11T11:46:00.351Z"
+   "actualizado": "2026-12-12T02:57:09.143Z"
   },
   "bapro_pf_tradicional": {
    "nombre": "Banco Provincia, plazo fijo tradicional 30 días (TNAV)",
@@ -44,7 +44,7 @@
    "n": 8,
    "desde": "2026-01-09",
    "hasta": "2026-09-04",
-   "actualizado": "2026-12-11T11:46:00.351Z"
+   "actualizado": "2026-12-12T02:57:09.143Z"
   },
   "pasiva_bcra": {
    "nombre": "Tasa pasiva BCRA uso de la justicia (Com. P 14290)",
@@ -52,10 +52,10 @@
    "jurisdiccion": "Nacional",
    "tipo": "acum100",
    "fuente": "API BCRA",
-   "n": 13039,
+   "n": 13042,
    "desde": "1991-04-01",
-   "hasta": "2026-12-11",
-   "actualizado": "2026-12-11T11:46:00.351Z"
+   "hasta": "2026-12-14",
+   "actualizado": "2026-12-12T02:57:09.143Z"
   },
   "pasiva_l27802": {
    "nombre": "Tasa pasiva Ley 27.802, art. 55 (a) (juicios laborales)",
@@ -63,10 +63,10 @@
    "jurisdiccion": "Laboral (Ley 27.802)",
    "tipo": "acum100",
    "fuente": "BCRA, planilla diar_ind.xls",
-   "n": 12245,
+   "n": 12248,
    "desde": "1993-06-03",
-   "hasta": "2026-12-11",
-   "actualizado": "2026-12-11T11:46:00.351Z"
+   "hasta": "2026-12-14",
+   "actualizado": "2026-12-12T02:57:09.143Z"
   },
   "plazo_fijo_bcra": {
    "nombre": "Plazo fijo 30 días, promedio del sistema",
@@ -74,10 +74,10 @@
    "jurisdiccion": "Nacional",
    "tipo": "tna",
    "fuente": "API BCRA",
-   "n": 8514,
+   "n": 8515,
    "desde": "1991-01-02",
-   "hasta": "2026-12-09",
-   "actualizado": "2026-12-11T11:46:00.351Z"
+   "hasta": "2026-12-10",
+   "actualizado": "2026-12-12T02:57:09.143Z"
   },
   "badlar": {
    "nombre": "BADLAR bancos privados",
@@ -85,10 +85,10 @@
    "jurisdiccion": "Nacional",
    "tipo": "tna",
    "fuente": "API BCRA",
-   "n": 6815,
+   "n": 6816,
    "desde": "1999-01-04",
-   "hasta": "2026-12-09",
-   "actualizado": "2026-12-11T11:46:00.351Z"
+   "hasta": "2026-12-10",
+   "actualizado": "2026-12-12T02:57:09.143Z"
   },
   "cer": {
    "nombre": "CER",
@@ -99,7 +99,7 @@
    "n": 9083,
    "desde": "2002-02-02",
    "hasta": "2026-12-15",
-   "actualizado": "2026-12-11T11:46:00.351Z"
+   "actualizado": "2026-12-12T02:57:09.143Z"
   }
  }
 }

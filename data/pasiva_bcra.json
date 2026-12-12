@@ -7,7 +7,7 @@
  "fuente": "API BCRA",
  "idVariable": 43,
  "descripcion": "Tasa de interés Comunicado P 14.290 (Uso de justicia)",
- "actualizado": "2026-12-11T11:46:00.351Z",
+ "actualizado": "2026-12-12T02:57:09.143Z",
  "filas": [
   {
    "fecha": "1991-04-01",
@@ -52164,6 +52164,18 @@
   {
    "fecha": "2026-12-11",
    "valor": 28255.5844
+  },
+  {
+   "fecha": "2026-12-12",
+   "valor": 28268.4485
+  },
+  {
+   "fecha": "2026-12-13",
+   "valor": 28281.3184
+  },
+  {
+   "fecha": "2026-12-14",
+   "valor": 28294.1941
   }
  ]
 }

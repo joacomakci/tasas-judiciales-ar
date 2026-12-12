@@ -7,7 +7,7 @@
  "fuente": "API BCRA",
  "idVariable": 7,
  "descripcion": "Tasa de interés BADLAR de bancos privados",
- "actualizado": "2026-12-11T11:46:00.351Z",
+ "actualizado": "2026-12-12T02:57:09.143Z",
  "filas": [
   {
    "fecha": "1999-01-04",
@@ -27268,6 +27268,10 @@
   {
    "fecha": "2026-12-09",
    "valor": 22.375
+  },
+  {
+   "fecha": "2026-12-10",
+   "valor": 23.5
   }
  ]
 }
