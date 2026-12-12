@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-12T02:57:09.143Z",
+ "actualizado": "2026-12-12T06:40:29.134Z",
  "series": {
   "activa_bna": {
    "nombre": "Tasa activa BNA cartera general (TNA vencida 30 días)",
@@ -11,7 +11,7 @@
    "n": 221,
    "desde": "2025-12-22",
    "hasta": "2026-12-10",
-   "actualizado": "2026-12-12T02:57:09.143Z"
+   "actualizado": "2026-12-12T06:40:29.134Z"
   },
   "bapro_activa": {
    "nombre": "Banco Provincia, descuento 30 días (TNAV)",
@@ -22,7 +22,7 @@
    "n": 7,
    "desde": "2026-01-01",
    "hasta": "2026-11-24",
-   "actualizado": "2026-12-12T02:57:09.143Z"
+   "actualizado": "2026-12-12T06:40:29.134Z"
   },
   "bapro_pasiva": {
    "nombre": "Banco Provincia, pasiva más alta plazo fijo digital BIP 30 días (TNAV)",
@@ -33,7 +33,7 @@
    "n": 8,
    "desde": "2026-01-09",
    "hasta": "2026-09-04",
-   "actualizado": "2026-12-12T02:57:09.143Z"
+   "actualizado": "2026-12-12T06:40:29.134Z"
   },
   "bapro_pf_tradicional": {
    "nombre": "Banco Provincia, plazo fijo tradicional 30 días (TNAV)",
@@ -44,7 +44,7 @@
    "n": 8,
    "desde": "2026-01-09",
    "hasta": "2026-09-04",
-   "actualizado": "2026-12-12T02:57:09.143Z"
+   "actualizado": "2026-12-12T06:40:29.134Z"
   },
   "pasiva_bcra": {
    "nombre": "Tasa pasiva BCRA uso de la justicia (Com. P 14290)",
@@ -55,7 +55,7 @@
    "n": 13042,
    "desde": "1991-04-01",
    "hasta": "2026-12-14",
-   "actualizado": "2026-12-12T02:57:09.143Z"
+   "actualizado": "2026-12-12T06:40:29.134Z"
   },
   "pasiva_l27802": {
    "nombre": "Tasa pasiva Ley 27.802, art. 55 (a) (juicios laborales)",
@@ -66,7 +66,7 @@
    "n": 12248,
    "desde": "1993-06-03",
    "hasta": "2026-12-14",
-   "actualizado": "2026-12-12T02:57:09.143Z"
+   "actualizado": "2026-12-12T06:40:29.134Z"
   },
   "plazo_fijo_bcra": {
    "nombre": "Plazo fijo 30 días, promedio del sistema",
@@ -77,7 +77,7 @@
    "n": 8515,
    "desde": "1991-01-02",
    "hasta": "2026-12-10",
-   "actualizado": "2026-12-12T02:57:09.143Z"
+   "actualizado": "2026-12-12T06:40:29.134Z"
   },
   "badlar": {
    "nombre": "BADLAR bancos privados",
@@ -88,7 +88,7 @@
    "n": 6816,
    "desde": "1999-01-04",
    "hasta": "2026-12-10",
-   "actualizado": "2026-12-12T02:57:09.143Z"
+   "actualizado": "2026-12-12T06:40:29.134Z"
   },
   "cer": {
    "nombre": "CER",
@@ -99,7 +99,7 @@
    "n": 9083,
    "desde": "2002-02-02",
    "hasta": "2026-12-15",
-   "actualizado": "2026-12-12T02:57:09.143Z"
+   "actualizado": "2026-12-12T06:40:29.134Z"
   }
  }
 }
