@@ -5,7 +5,7 @@
  "jurisdiccion": "Nacional",
  "tipo": "tna",
  "fuente": "Boletín Oficial, avisos diarios del BNA",
- "actualizado": "2026-12-12T11:57:08.017Z",
+ "actualizado": "2026-12-15T07:11:08.693Z",
  "filas": [
   {
    "fecha": "2025-12-22",
@@ -890,6 +890,10 @@
   {
    "fecha": "2026-12-10",
    "valor": 27.98
+  },
+  {
+   "fecha": "2026-12-11",
+   "valor": 26.93
   }
  ]
 }
