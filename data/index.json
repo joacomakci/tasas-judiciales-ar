@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-16T06:42:52.953Z",
+ "actualizado": "2026-12-16T09:57:20.013Z",
  "series": {
   "activa_bna": {
    "nombre": "Tasa activa BNA cartera general (TNA vencida 30 días)",
@@ -11,7 +11,7 @@
    "n": 223,
    "desde": "2025-12-22",
    "hasta": "2026-12-14",
-   "actualizado": "2026-12-16T06:42:52.953Z"
+   "actualizado": "2026-12-16T09:57:20.013Z"
   },
   "bapro_activa": {
    "nombre": "Banco Provincia, descuento 30 días (TNAV)",
@@ -55,7 +55,7 @@
    "n": 13044,
    "desde": "1991-04-01",
    "hasta": "2026-12-16",
-   "actualizado": "2026-12-16T06:42:52.953Z"
+   "actualizado": "2026-12-16T09:57:20.013Z"
   },
   "pasiva_l27802": {
    "nombre": "Tasa pasiva Ley 27.802, art. 55 (a) (juicios laborales)",
@@ -66,7 +66,7 @@
    "n": 12250,
    "desde": "1993-06-03",
    "hasta": "2026-12-16",
-   "actualizado": "2026-12-16T06:42:52.953Z"
+   "actualizado": "2026-12-16T09:57:20.013Z"
   },
   "plazo_fijo_bcra": {
    "nombre": "Plazo fijo 30 días, promedio del sistema",
@@ -77,7 +77,7 @@
    "n": 8517,
    "desde": "1991-01-02",
    "hasta": "2026-12-14",
-   "actualizado": "2026-12-16T06:42:52.953Z"
+   "actualizado": "2026-12-16T09:57:20.013Z"
   },
   "badlar": {
    "nombre": "BADLAR bancos privados",
@@ -88,7 +88,7 @@
    "n": 6818,
    "desde": "1999-01-04",
    "hasta": "2026-12-14",
-   "actualizado": "2026-12-16T06:42:52.953Z"
+   "actualizado": "2026-12-16T09:57:20.013Z"
   },
   "cer": {
    "nombre": "CER",
@@ -99,7 +99,7 @@
    "n": 9114,
    "desde": "2002-02-02",
    "hasta": "2027-01-15",
-   "actualizado": "2026-12-16T06:42:52.953Z"
+   "actualizado": "2026-12-16T09:57:20.013Z"
   }
  }
 }
