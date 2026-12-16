@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-16T19:43:03.925Z",
+ "actualizado": "2026-12-16T21:52:41.848Z",
  "series": {
   "activa_bna": {
    "nombre": "Tasa activa BNA cartera general (TNA vencida 30 días)",
@@ -11,7 +11,7 @@
    "n": 224,
    "desde": "2025-12-22",
    "hasta": "2026-12-15",
-   "actualizado": "2026-12-16T19:43:03.925Z"
+   "actualizado": "2026-12-16T21:52:41.848Z"
   },
   "bapro_activa": {
    "nombre": "Banco Provincia, descuento 30 días (TNAV)",
@@ -52,10 +52,10 @@
    "jurisdiccion": "Nacional",
    "tipo": "acum100",
    "fuente": "API BCRA",
-   "n": 13044,
+   "n": 13045,
    "desde": "1991-04-01",
-   "hasta": "2026-12-16",
-   "actualizado": "2026-12-16T19:43:03.925Z"
+   "hasta": "2026-12-17",
+   "actualizado": "2026-12-16T21:52:41.848Z"
   },
   "pasiva_l27802": {
    "nombre": "Tasa pasiva Ley 27.802, art. 55 (a) (juicios laborales)",
@@ -63,10 +63,10 @@
    "jurisdiccion": "Laboral (Ley 27.802)",
    "tipo": "acum100",
    "fuente": "BCRA, planilla diar_ind.xls",
-   "n": 12250,
+   "n": 12251,
    "desde": "1993-06-03",
-   "hasta": "2026-12-16",
-   "actualizado": "2026-12-16T19:43:03.925Z"
+   "hasta": "2026-12-17",
+   "actualizado": "2026-12-16T21:52:41.848Z"
   },
   "plazo_fijo_bcra": {
    "nombre": "Plazo fijo 30 días, promedio del sistema",
@@ -74,10 +74,10 @@
    "jurisdiccion": "Nacional",
    "tipo": "tna",
    "fuente": "API BCRA",
-   "n": 8517,
+   "n": 8518,
    "desde": "1991-01-02",
-   "hasta": "2026-12-14",
-   "actualizado": "2026-12-16T19:43:03.925Z"
+   "hasta": "2026-12-15",
+   "actualizado": "2026-12-16T21:52:41.848Z"
   },
   "badlar": {
    "nombre": "BADLAR bancos privados",
@@ -85,10 +85,10 @@
    "jurisdiccion": "Nacional",
    "tipo": "tna",
    "fuente": "API BCRA",
-   "n": 6818,
+   "n": 6819,
    "desde": "1999-01-04",
-   "hasta": "2026-12-14",
-   "actualizado": "2026-12-16T19:43:03.925Z"
+   "hasta": "2026-12-15",
+   "actualizado": "2026-12-16T21:52:41.848Z"
   },
   "cer": {
    "nombre": "CER",
@@ -99,7 +99,7 @@
    "n": 9114,
    "desde": "2002-02-02",
    "hasta": "2027-01-15",
-   "actualizado": "2026-12-16T19:43:03.925Z"
+   "actualizado": "2026-12-16T21:52:41.848Z"
   }
  }
 }
