@@ -7,7 +7,7 @@
  "fuente": "API BCRA",
  "idVariable": 12,
  "descripcion": "Tasa de interés de depósitos a 30 días de plazo en entidades financieras ",
- "actualizado": "2026-12-18T18:15:10.086Z",
+ "actualizado": "2026-12-19T01:34:37.774Z",
  "filas": [
   {
    "fecha": "1991-01-02",
@@ -34084,6 +34084,10 @@
   {
    "fecha": "2026-12-16",
    "valor": 23.06
+  },
+  {
+   "fecha": "2026-12-17",
+   "valor": 22.71
   }
  ]
 }
