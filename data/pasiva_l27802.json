@@ -5,7 +5,7 @@
  "jurisdiccion": "Laboral (Ley 27.802)",
  "tipo": "acum100",
  "fuente": "BCRA, planilla diar_ind.xls",
- "actualizado": "2026-12-24T16:55:42.429Z",
+ "actualizado": "2026-12-24T19:37:06.944Z",
  "filas": [
   {
    "fecha": "1993-06-03",
@@ -49038,6 +49038,22 @@
   {
    "fecha": "2026-12-24",
    "valor": 100744.5046
+  },
+  {
+   "fecha": "2026-12-25",
+   "valor": 100805.8124
+  },
+  {
+   "fecha": "2026-12-26",
+   "valor": 100867.1574
+  },
+  {
+   "fecha": "2026-12-27",
+   "valor": 100928.5397
+  },
+  {
+   "fecha": "2026-12-28",
+   "valor": 100989.9594
   }
  ]
 }
